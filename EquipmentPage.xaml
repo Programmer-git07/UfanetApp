@@ -1,0 +1,53 @@
+﻿<Page x:Class="UfanetApp.EquipmentPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Оборудование" Background="#FFF4E6">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="🖥️ Список оборудования" FontSize="18" FontWeight="Bold" 
+                   Foreground="#E65100" Margin="0,0,0,15"/>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10">
+            <Button x:Name="btnAdd" Content="➕ Добавить" Width="100" Height="35" 
+                    Margin="0,0,10,0" Click="btnAdd_Click"
+                    Background="#FF9800" Foreground="White" FontWeight="Bold"/>
+            <Button x:Name="btnDelete" Content="🗑️ Удалить" Width="100" Height="35" 
+                    Click="btnDelete_Click"
+                    Background="#E65100" Foreground="White" FontWeight="Bold"/>
+            <Button x:Name="btnRefresh" Content="🔄 Обновить" Width="100" Height="35" 
+                    Margin="10,0,0,0" Click="btnRefresh_Click"
+                    Background="#FF9800" Foreground="White" FontWeight="Bold"/>
+        </StackPanel>
+
+        <!-- Таблица с кнопкой Редактировать в каждой строке -->
+        <DataGrid x:Name="dgEquipment" Grid.Row="2" AutoGenerateColumns="False" 
+                  IsReadOnly="True" SelectionMode="Single"
+                  AlternatingRowBackground="#FFF0DF" FontSize="13"
+                  Background="White" BorderBrush="#FF9800" BorderThickness="1">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding equipment_id}" Width="50"/>
+                <DataGridTextColumn Header="Наименование" Binding="{Binding equipment_name}" Width="180"/>
+                <DataGridTextColumn Header="Категория" Binding="{Binding categories.category_name}" Width="130"/>
+                <DataGridTextColumn Header="Серийный номер" Binding="{Binding serial_number}" Width="120"/>
+                <DataGridTextColumn Header="Модель" Binding="{Binding model}" Width="100"/>
+                <DataGridTextColumn Header="Цена" Binding="{Binding price, StringFormat={}{0:C}}" Width="80"/>
+                <DataGridTextColumn Header="Статус" Binding="{Binding status}" Width="100"/>
+                <DataGridTemplateColumn Header="Действие" Width="100">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button x:Name="btnEdit" Content="✏️ Редактировать" 
+                                    Width="90" Height="28" Click="btnEdit_Click"
+                                    Background="#FF9800" Foreground="White" FontWeight="Bold"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Page>

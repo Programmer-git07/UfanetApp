@@ -1,0 +1,34 @@
+﻿<Window x:Class="UfanetApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="УФАНЕТ - Учет оборудования" Height="550" Width="1000"
+        WindowStartupLocation="CenterScreen"
+        Background="#FFF4E6">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <TextBlock Grid.Row="0" Text="🟠 УФАНЕТ - Учет оборудования" FontSize="22" FontWeight="Bold" 
+                   Foreground="#E65100" HorizontalAlignment="Center" Margin="0,0,0,15"/>
+
+        <!-- Основное содержимое -->
+        <Frame x:Name="MainFrame" Grid.Row="1" NavigationUIVisibility="Hidden"/>
+
+        <!-- Футер (нижняя часть) -->
+        <Border Grid.Row="2" Background="#FF9800" Padding="10" CornerRadius="5" Margin="0,15,0,0">
+            <Grid>
+                <TextBlock Text="© 2024 УФАНЕТ - Все права защищены" 
+                           Foreground="White" FontSize="11" 
+                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <TextBlock x:Name="tbFooterInfo" Text="Учет оборудования | Версия 1.0" 
+                           Foreground="#FFF0DF" FontSize="11" 
+                           HorizontalAlignment="Right" VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
